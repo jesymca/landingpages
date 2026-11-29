@@ -38,6 +38,14 @@
 ## 4. Bitácora Cronológica de Intervenciones
 <!-- NUEVAS ENTRADAS VITACORA AQUÍ -->
 
+### [2026-11-29] — Texto Adaptativo en 2 Líneas para Botones de Enlace
+- **Solicitud**: Adaptar textos largos de botones hasta 2 líneas con autoajuste de tamaño de fuente sin cambiar el alto uniforme de los botones
+- **Archivos modificados/creados**:
+  - `src/components/LandingBlocksRenderer.tsx`
+- **DB / API**: Sin cambios en esquema DB ni endpoints API
+- **Validación**: npx tsc --noEmit -> exit 0; npm run build -> exit 0 (22/22 routes)
+
+
 ### [2026-11-29] — Favicon Automático como Primera Opción en Sitios Web
 - **Solicitud**: Mostrar el favicon del sitio web como primera opción en Sitio Web Personal y nuevos enlaces web (con fallback a Globo genérico)
 - **Archivos modificados/creados**:

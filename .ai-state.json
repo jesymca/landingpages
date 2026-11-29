@@ -9,22 +9,13 @@
   },
   "last_intervention": {
     "date": "2026-11-29",
-    "title": "Favicon Automático como Primera Opción en Sitios Web",
-    "summary": "Mostrar el favicon del sitio web como primera opción en Sitio Web Personal y nuevos enlaces web (con fallback a Globo genérico)",
+    "title": "Texto Adaptativo en 2 Líneas para Botones de Enlace",
+    "summary": "Adaptar textos largos de botones hasta 2 líneas con autoajuste de tamaño de fuente sin cambiar el alto uniforme de los botones",
     "files": [
-      "src/lib/favicon.ts",
-      "src/app/api/favicon/route.ts",
-      "src/components/WebsiteFavicon.tsx",
-      "src/components/IconCatalog.tsx",
-      "src/components/SocialIcons.tsx",
-      "src/components/LandingBlocksRenderer.tsx",
-      "src/lib/social-catalog.ts",
-      "src/app/dashboard/page.tsx",
-      "AI_CONTEXT.md",
-      "recursos.md"
+      "src/components/LandingBlocksRenderer.tsx"
     ],
-    "db": "Sin cambios en esquema DB; nuevo endpoint GET /api/favicon",
-    "validation": "npx tsc --noEmit -> exit 0; verify-favicon.ts + verify-social-catalog.ts -> pass; npm run build -> exit 0 (22/22 routes)"
+    "db": "Sin cambios en esquema DB ni endpoints API",
+    "validation": "npx tsc --noEmit -> exit 0; npm run build -> exit 0 (22/22 routes)"
   },
   "inventory": {
     "ui_pages": [
@@ -210,7 +201,7 @@
       "api_keys",
       "api_logs"
     ],
-    "scanned_at": "2026-11-29T01:07:30.199Z"
+    "scanned_at": "2026-11-29T01:18:44.693Z"
   },
-  "updated_at": "2026-11-29T01:07:32.965Z"
+  "updated_at": "2026-11-29T01:18:47.221Z"
 }

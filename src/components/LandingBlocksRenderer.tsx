@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LinkItem, ThemeConfig } from "@/db/schema";
 import { SocialIcon } from "./SocialIcons";
 import { AdultWarningModal } from "./AdultWarningModal";
@@ -9,6 +9,107 @@ import {
   resolveTextEffect,
   resolveTextTypography,
 } from "@/lib/design-catalog";
+
+interface AdaptiveButtonTextProps {
+  text: string;
+  compact: boolean;
+  fontFamily?: string;
+  textStyle?: string;
+}
+
+/**
+ * Automatically wraps link button labels up to 2 lines and scales font size down
+ * when needed so every button preserves the exact same uniform height without clipping text.
+ */
+function AdaptiveButtonText({
+  text,
+  compact,
+  fontFamily,
+  textStyle,
+}: AdaptiveButtonTextProps) {
+  const spanRef = useRef<HTMLSpanElement | null>(null);
+  const baseFontSize = compact ? 12 : 14;
+  const minFontSize = compact ? 8.5 : 9.5;
+  const maxBoxHeight = compact ? 34 : 41;
+  const lineHeight = 1.15;
+
+  const [fontSize, setFontSize] = useState<number>(baseFontSize);
+
+  const fitText = useCallback(() => {
+    const el = spanRef.current;
+    if (!el || el.clientWidth <= 0) return;
+
+    let size = baseFontSize;
+    el.style.display = "block";
+    el.style.lineHeight = `${lineHeight}`;
+    el.style.fontSize = `${size}px`;
+
+    try {
+      while (size > minFontSize) {
+        const maxTwoLinesHeight = Math.min(
+          maxBoxHeight,
+          Math.ceil(size * lineHeight * 2.45)
+        );
+        const fitsHeight = el.scrollHeight <= maxTwoLinesHeight + 1;
+        const fitsWidth = el.scrollWidth <= el.clientWidth + 1;
+        if (fitsHeight && fitsWidth) {
+          break;
+        }
+        size = Math.round((size - 0.5) * 10) / 10;
+        el.style.fontSize = `${size}px`;
+      }
+    } finally {
+      el.style.display = "";
+    }
+
+    setFontSize(size);
+  }, [baseFontSize, minFontSize, maxBoxHeight, lineHeight]);
+
+  useLayoutEffect(() => {
+    fitText();
+  }, [fitText, text, fontFamily, textStyle]);
+
+  useEffect(() => {
+    const el = spanRef.current;
+    if (!el) return;
+
+    let cancelled = false;
+    let lastWidth = el.clientWidth;
+
+    const observer =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => {
+            if (el.clientWidth !== lastWidth) {
+              lastWidth = el.clientWidth;
+              fitText();
+            }
+          })
+        : null;
+
+    observer?.observe(el);
+
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      void document.fonts.ready.then(() => {
+        if (!cancelled) fitText();
+      });
+    }
+
+    return () => {
+      cancelled = true;
+      observer?.disconnect();
+    };
+  }, [fitText]);
+
+  return (
+    <span
+      ref={spanRef}
+      style={{ fontSize: `${fontSize}px`, lineHeight }}
+      className="flex-1 min-w-0 text-center px-1 relative z-10 whitespace-normal break-words text-balance overflow-hidden line-clamp-2"
+    >
+      {text}
+    </span>
+  );
+}
 
 interface LandingBlocksRendererProps {
   links: LinkItem[];
@@ -58,8 +159,8 @@ export function LandingBlocksRenderer({
   };
 
   const buttonSizeClass = compact
-    ? "w-full py-3 px-4 font-semibold text-xs flex items-center justify-between transition-all transform hover:scale-[1.02] active:scale-95"
-    : "w-full py-4 px-6 font-bold text-sm flex items-center justify-between transition-all transform hover:-translate-y-1 hover:shadow-2xl active:scale-95";
+    ? "w-full h-[46px] py-1 px-4 font-semibold flex items-center justify-between gap-1.5 transition-all transform hover:scale-[1.02] active:scale-95"
+    : "w-full h-[58px] py-1.5 px-5 sm:px-6 font-bold flex items-center justify-between gap-2 transition-all transform hover:-translate-y-1 hover:shadow-2xl active:scale-95";
 
   const iconSizeClass = compact ? "w-5 h-5" : "w-6 h-6";
   const svgSizeClass = compact ? "w-4 h-4" : "w-5 h-5";
@@ -104,7 +205,12 @@ export function LandingBlocksRenderer({
               <div className={`${iconSizeClass} flex items-center justify-center shrink-0`}>
                 <SocialIcon platform={item.icon || "globe"} url={item.url} className={svgSizeClass} />
               </div>
-              <span className="truncate w-full text-center px-2 relative z-10">{item.title}</span>
+              <AdaptiveButtonText
+                text={item.title}
+                compact={compact}
+                fontFamily={themeConfig?.font_family}
+                textStyle={themeConfig?.text_style}
+              />
               {isAdult ? (
                 <span className="px-1.5 py-0.5 rounded bg-rose-600/95 text-white text-[9px] font-black tracking-tight shrink-0 shadow relative z-10">
                   +18
