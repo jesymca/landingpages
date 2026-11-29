@@ -8,35 +8,23 @@
     "updated_at": "2026-11-22"
   },
   "last_intervention": {
-    "date": "2026-11-22",
-    "title": "Herramientas Memoria IA, Super Admin Multi-Ruta, API Externa Masiva v1 y Optimización de Navegación",
-    "summary": "Crear agent.md/recursos.md/vitacora.md y CLI ai:*, separar /super-admin en rutas dedicadas, habilitar zona API Externa masiva + prompt IA, y eliminar retardos de navegación",
+    "date": "2026-11-29",
+    "title": "Favicon Automático como Primera Opción en Sitios Web",
+    "summary": "Mostrar el favicon del sitio web como primera opción en Sitio Web Personal y nuevos enlaces web (con fallback a Globo genérico)",
     "files": [
-      "agent.md",
-      "recursos.md",
-      "vitacora.md",
-      "API_INTEGRATION_PROMPT.md",
-      "scripts/ai-memory.mjs",
-      "src/lib/cache.ts",
-      "src/lib/auth.ts",
-      "src/lib/external-api.ts",
-      "src/lib/external-api-prompt.ts",
-      "src/db/schema.ts",
-      "src/db/index.ts",
-      "src/app/providers.tsx",
-      "src/app/page.tsx",
+      "src/lib/favicon.ts",
+      "src/app/api/favicon/route.ts",
+      "src/components/WebsiteFavicon.tsx",
+      "src/components/IconCatalog.tsx",
+      "src/components/SocialIcons.tsx",
+      "src/components/LandingBlocksRenderer.tsx",
+      "src/lib/social-catalog.ts",
       "src/app/dashboard/page.tsx",
-      "src/app/[slug]/page.tsx",
-      "src/app/api/bcv/route.ts",
-      "src/app/api/landing/route.ts",
-      "src/app/api/super-admin/summary/route.ts",
-      "src/app/api/super-admin/api-keys/route.ts",
-      "src/app/api/v1/*",
-      "src/components/super-admin/SuperAdminShell.tsx",
-      "src/app/super-admin/**"
+      "AI_CONTEXT.md",
+      "recursos.md"
     ],
-    "db": "Tablas api_keys y api_logs + índices SQLite en ensurePaymentColumns(); nuevos endpoints /api/super-admin/summary, /api/super-admin/api-keys, /api/v1/health, /api/v1/profiles, /api/v1/profiles/bulk, /api/v1/profiles/[slug]",
-    "validation": "npx tsc --noEmit -> exit 0; npm run build -> exit 0 (22/22 routes)"
+    "db": "Sin cambios en esquema DB; nuevo endpoint GET /api/favicon",
+    "validation": "npx tsc --noEmit -> exit 0; verify-favicon.ts + verify-social-catalog.ts -> pass; npm run build -> exit 0 (22/22 routes)"
   },
   "inventory": {
     "ui_pages": [
@@ -113,6 +101,10 @@
       {
         "route": "/api/debug",
         "file": "src/app/api/debug/route.ts"
+      },
+      {
+        "route": "/api/favicon",
+        "file": "src/app/api/favicon/route.ts"
       },
       {
         "route": "/api/landing",
@@ -192,7 +184,9 @@
       "src/lib/cache.ts",
       "src/lib/design-catalog.ts",
       "src/lib/external-api-prompt.ts",
-      "src/lib/external-api.ts"
+      "src/lib/external-api.ts",
+      "src/lib/favicon.ts",
+      "src/lib/social-catalog.ts"
     ],
     "components": [
       "src/components/AdultWarningModal.tsx",
@@ -200,6 +194,7 @@
       "src/components/LandingBlocksRenderer.tsx",
       "src/components/PhonePreview.tsx",
       "src/components/SocialIcons.tsx",
+      "src/components/WebsiteFavicon.tsx",
       "src/components/super-admin/SuperAdminShell.tsx"
     ],
     "db_tables": [
@@ -215,7 +210,7 @@
       "api_keys",
       "api_logs"
     ],
-    "scanned_at": "2026-11-22T17:12:17.373Z"
+    "scanned_at": "2026-11-29T01:07:30.199Z"
   },
-  "updated_at": "2026-11-22T17:12:18.595Z"
+  "updated_at": "2026-11-29T01:07:32.965Z"
 }

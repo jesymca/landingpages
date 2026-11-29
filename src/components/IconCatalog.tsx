@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { WebsiteFavicon } from "./WebsiteFavicon";
 import {
   Globe,
   Mail,
@@ -36,10 +37,18 @@ export interface IconDefinition {
 }
 
 export const MASTER_ICONS: IconDefinition[] = [
-  // --- FREEMIUM (10 Íconos Gratis) ---
+  // --- FREEMIUM (Íconos Gratis) ---
+  {
+    id: "favicon",
+    name: "Favicon de la Web",
+    category: "general",
+    isPro: false,
+    color: "#6366f1",
+    svg: ({ className = "w-5 h-5" }) => <Globe className={className} />
+  },
   {
     id: "globe",
-    name: "Sitio Web",
+    name: "Sitio Web (Globo)",
     category: "general",
     isPro: false,
     color: "#6366f1",
@@ -169,6 +178,42 @@ export const MASTER_ICONS: IconDefinition[] = [
     svg: ({ className = "w-5 h-5" }) => (
       <svg className={className} fill="currentColor" viewBox="0 0 24 24">
         <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+      </svg>
+    )
+  },
+  {
+    id: "gitlab",
+    name: "GitLab",
+    category: "social",
+    isPro: true,
+    color: "#FC6D26",
+    svg: ({ className = "w-5 h-5" }) => (
+      <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+        <path d="M23.955 13.587l-1.342-4.135-2.664-8.189c-.135-.423-.73-.423-.867 0L16.418 9.45H7.582L4.919 1.263c-.135-.423-.73-.423-.867 0L1.388 9.452.045 13.587a.924.924 0 0 0 .331 1.03L12 23.054l11.625-8.436a.92.92 0 0 0 .33-1.031" />
+      </svg>
+    )
+  },
+  {
+    id: "kick",
+    name: "Kick",
+    category: "social",
+    isPro: true,
+    color: "#53FC18",
+    svg: ({ className = "w-5 h-5" }) => (
+      <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+        <path d="M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z" />
+      </svg>
+    )
+  },
+  {
+    id: "bluesky",
+    name: "Bluesky",
+    category: "social",
+    isPro: true,
+    color: "#0085FF",
+    svg: ({ className = "w-5 h-5" }) => (
+      <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8z" />
       </svg>
     )
   },
@@ -540,15 +585,31 @@ export const MASTER_ICONS: IconDefinition[] = [
   }
 ];
 
+const ICON_ALIASES: Record<string, string> = {
+  x: "twitter",
+  website: "favicon",
+  web: "favicon",
+  mail: "email",
+};
+
 export function RenderIcon({
   iconId,
+  url,
   className = "w-5 h-5"
 }: {
   iconId: string;
+  url?: string;
   className?: string;
 }) {
+  const normalizedId = (iconId || "globe").toLowerCase();
+  const resolvedId = ICON_ALIASES[normalizedId] || normalizedId;
+
+  if (resolvedId === "favicon" && url) {
+    return <WebsiteFavicon url={url} className={className} />;
+  }
+
   const iconDef = MASTER_ICONS.find(
-    (i) => i.id.toLowerCase() === (iconId || "globe").toLowerCase()
+    (i) => i.id.toLowerCase() === resolvedId
   );
 
   if (iconDef && iconDef.svg) {
@@ -565,6 +626,7 @@ interface IconSelectorModalProps {
   onSelectIcon: (iconId: string) => void;
   userPlan: "GRATIS" | "PAGO";
   onRequireUpgrade: (iconName: string) => void;
+  previewUrl?: string;
 }
 
 export function IconSelectorModal({
@@ -573,7 +635,8 @@ export function IconSelectorModal({
   selectedIcon,
   onSelectIcon,
   userPlan,
-  onRequireUpgrade
+  onRequireUpgrade,
+  previewUrl
 }: IconSelectorModalProps) {
   const [activeCategory, setActiveCategory] = React.useState<"all" | "social" | "email" | "payment" | "general">("all");
   const [searchTerm, setSearchTerm] = React.useState("");
@@ -677,7 +740,13 @@ export function IconSelectorModal({
                   className="w-8 h-8 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0"
                   style={{ color: icon.color || "#ffffff" }}
                 >
-                  {icon.svg ? icon.svg({ className: "w-4 h-4" }) : <Globe className="w-4 h-4" />}
+                  {icon.id === "favicon" && previewUrl ? (
+                    <WebsiteFavicon url={previewUrl} className="w-4 h-4" />
+                  ) : icon.svg ? (
+                    icon.svg({ className: "w-4 h-4" })
+                  ) : (
+                    <Globe className="w-4 h-4" />
+                  )}
                 </div>
 
                 <div className="min-w-0 flex-1">

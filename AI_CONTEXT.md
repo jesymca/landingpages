@@ -54,6 +54,7 @@ Plataforma SaaS Linktree multi-perfil con editor split-screen en tiempo real, pe
 ## 4. Componentes y Librerías Compartidas Clave
 
 - **`src/lib/design-catalog.ts`** & **`src/app/globals.css`**: Única fuente de verdad visual (gradientes, botones, estilos tipográficos, Google Fonts, efectos de texto, filtros de imagen).
+- **`src/lib/social-catalog.ts`**, **`src/lib/favicon.ts`**, **`src/components/WebsiteFavicon.tsx`** & **`src/components/SocialIcons.tsx`**: Catálogo único de 24 redes sociales personales (`SOCIAL_NETWORKS_CATALOG`), resolución automática de favicons (con fallback a `<Globe />`) y barra compartida `<SocialLinksBar />` (solo muestra redes no vacías).
 - **`src/lib/cache.ts`**: Caché TTL en memoria con invalidación por clave/prefijo.
 - **`src/lib/external-api.ts`** & **`src/lib/external-api-prompt.ts`**: Autenticación API Key SHA-256, rate limit, CORS, logs, motor `provisionSingleProfile()` y generador de prompt IA.
 - **`src/components/super-admin/SuperAdminShell.tsx`**: Layout persistente de `/super-admin/*` con contexto `useSuperAdmin()`, sidebar, breadcrumbs, KPIs y toasts.
@@ -66,7 +67,7 @@ Plataforma SaaS Linktree multi-perfil con editor split-screen en tiempo real, pe
 - **Internos / Usuario**:
   - `/api/landing` (`GET` paralelo, `POST`, `PUT`, `DELETE`)
   - `/api/links` (`POST`, `PUT`, `PATCH` drag-and-drop batch, `DELETE`)
-  - `/api/upload` (`POST` R2), `/api/payments` (`GET`, `POST`), `/api/tickets/redeem` (`POST`)
+  - `/api/upload` (`POST` R2), `/api/favicon` (`GET` cacheado con protección SSRF), `/api/payments` (`GET`, `POST`), `/api/tickets/redeem` (`POST`)
   - `/api/bcv` (`GET` con caché RAM 30 min + timeout 2.5s), `/api/banks` (`GET` cacheado, `POST`, `PUT`, `DELETE`)
 - **Super Admin (`/api/super-admin/*`)**:
   - `summary` (`GET` único batch paralelo de KPIs para `SuperAdminShell`)

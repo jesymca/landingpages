@@ -38,6 +38,39 @@
 ## 4. Bitácora Cronológica de Intervenciones
 <!-- NUEVAS ENTRADAS VITACORA AQUÍ -->
 
+### [2026-11-29] — Favicon Automático como Primera Opción en Sitios Web
+- **Solicitud**: Mostrar el favicon del sitio web como primera opción en Sitio Web Personal y nuevos enlaces web (con fallback a Globo genérico)
+- **Archivos modificados/creados**:
+  - `src/lib/favicon.ts`
+  - `src/app/api/favicon/route.ts`
+  - `src/components/WebsiteFavicon.tsx`
+  - `src/components/IconCatalog.tsx`
+  - `src/components/SocialIcons.tsx`
+  - `src/components/LandingBlocksRenderer.tsx`
+  - `src/lib/social-catalog.ts`
+  - `src/app/dashboard/page.tsx`
+  - `AI_CONTEXT.md`
+  - `recursos.md`
+- **DB / API**: Sin cambios en esquema DB; nuevo endpoint GET /api/favicon
+- **Validación**: npx tsc --noEmit -> exit 0; verify-favicon.ts + verify-social-catalog.ts -> pass; npm run build -> exit 0 (22/22 routes)
+
+
+### [2026-11-29] — Redes Sociales Personales en Información de Perfil
+- **Solicitud**: Agregar edición de redes sociales personales en Información de Perfil (TikTok, Instagram, WhatsApp, Facebook, Telegram, GitHub, GitLab y 17 más), ocultando íconos vacíos y enlazando los llenos
+- **Archivos modificados/creados**:
+  - `src/db/schema.ts`
+  - `src/lib/social-catalog.ts`
+  - `src/components/IconCatalog.tsx`
+  - `src/components/SocialIcons.tsx`
+  - `src/components/PhonePreview.tsx`
+  - `src/app/[slug]/page.tsx`
+  - `src/app/dashboard/page.tsx`
+  - `AI_CONTEXT.md`
+  - `recursos.md`
+- **DB / API**: theme_config_json.social_links ampliado en SocialLinksConfig (sin cambios DDL)
+- **Validación**: npx tsc --noEmit -> exit 0; verify-social-catalog.ts (24 redes) -> pass; npm run build -> exit 0 (22/22 routes)
+
+
 ### [2026-11-22] — Herramientas Memoria IA, Super Admin Multi-Ruta, API Externa Masiva v1 y Optimización de Navegación
 - **Solicitud**: Crear agent.md/recursos.md/vitacora.md y CLI ai:*, separar /super-admin en rutas dedicadas, habilitar zona API Externa masiva + prompt IA, y eliminar retardos de navegación
 - **Archivos modificados/creados**:

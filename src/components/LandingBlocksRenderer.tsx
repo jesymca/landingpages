@@ -102,7 +102,7 @@ export function LandingBlocksRenderer({
           const innerContent = (
             <>
               <div className={`${iconSizeClass} flex items-center justify-center shrink-0`}>
-                <SocialIcon platform={item.icon || "globe"} className={svgSizeClass} />
+                <SocialIcon platform={item.icon || "globe"} url={item.url} className={svgSizeClass} />
               </div>
               <span className="truncate w-full text-center px-2 relative z-10">{item.title}</span>
               {isAdult ? (

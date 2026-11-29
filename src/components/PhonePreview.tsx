@@ -2,7 +2,7 @@
 
 import React from "react";
 import { ThemeConfig, LinkItem } from "@/db/schema";
-import { SocialIcon } from "./SocialIcons";
+import { SocialLinksBar } from "./SocialIcons";
 import { LandingBlocksRenderer } from "./LandingBlocksRenderer";
 import {
   getGradientClass,
@@ -49,40 +49,6 @@ export function PhonePreview({
     "#cbd5e1",
     themeConfig?.text_style || "normal"
   );
-
-  // Social link icons mapping
-  const renderSocialIcons = () => {
-    const s = themeConfig?.social_links;
-    if (!s) return null;
-
-    const list = [
-      { key: "instagram", url: s.instagram },
-      { key: "tiktok", url: s.tiktok },
-      { key: "whatsapp", url: s.whatsapp },
-      { key: "youtube", url: s.youtube },
-      { key: "facebook", url: s.facebook },
-      { key: "linkedin", url: s.linkedin },
-      { key: "email", url: s.email ? `mailto:${s.email}` : "" },
-    ].filter((item) => item.url && item.url.trim().length > 0);
-
-    if (list.length === 0) return null;
-
-    return (
-      <div className="flex items-center justify-center flex-wrap gap-3 my-4 z-10">
-        {list.map(({ key, url }) => (
-          <a
-            key={key}
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md flex items-center justify-center text-white transition-all transform hover:scale-110"
-          >
-            <SocialIcon platform={key} className="w-4 h-4" />
-          </a>
-        ))}
-      </div>
-    );
-  };
 
   // Background rendering logic
   const renderBackground = () => {
@@ -193,7 +159,7 @@ export function PhonePreview({
           </div>
 
           {/* Social Icons Bar */}
-          {renderSocialIcons()}
+          <SocialLinksBar socialLinks={themeConfig?.social_links} compact />
 
           {/* Active Links, Titles & Text Blocks */}
           <LandingBlocksRenderer

@@ -47,18 +47,18 @@
 - `src/components/super-admin/SuperAdminShell.tsx`: Layout persistente multi-ruta de `/super-admin/*` (sidebar, breadcrumbs, KPIs compartidos y toasts).
 - `src/components/LandingBlocksRenderer.tsx` & `AdultWarningModal.tsx`: Renderizado unificado de bloques (`link`, `title`, `text`) y advertencia `+18`.
 - `src/components/PhonePreview.tsx`: Simulador móvil en vivo del dashboard.
-- `src/components/IconCatalog.tsx` & `SocialIcons.tsx`: Catálogo de +60 iconos y barra social.
+- `src/lib/social-catalog.ts`, `src/lib/favicon.ts`, `src/components/WebsiteFavicon.tsx`, `src/components/IconCatalog.tsx` & `src/components/SocialIcons.tsx`: Catálogo de +60 iconos, catálogo de 24 redes personales (`SOCIAL_NETWORKS_CATALOG`), resolución automática de favicons web (con fallback a `<Globe />`) y barra social `<SocialLinksBar />`.
 
 ---
 
 ## 5. Inventario Auto-Mantenido (Rutas UI, APIs y Tablas DB)
 <!-- AUTO:ROUTES:START -->
 - **Páginas UI (13)**: `/[slug]`, `/auth/login`, `/dashboard`, `/`, `/super-admin/api_externa`, `/super-admin/bancos`, `/super-admin/matriz_planes`, `/super-admin/metodos_pagos`, `/super-admin`, `/super-admin/pagos`, `/super-admin/perfiles`, `/super-admin/tickets`, `/super-admin/usuarios`
-- **API Routes (23)**: `/api/auth/[...nextauth]`, `/api/banks`, `/api/bcv`, `/api/debug-users`, `/api/debug`, `/api/landing`, `/api/links`, `/api/payments`, `/api/super-admin/api-keys`, `/api/super-admin/discounts`, `/api/super-admin/landings`, `/api/super-admin/payment-methods`, `/api/super-admin/payments`, `/api/super-admin/plans`, `/api/super-admin/summary`, `/api/super-admin/tickets`, `/api/super-admin/users`, `/api/tickets/redeem`, `/api/upload`, `/api/v1/health`, `/api/v1/profiles/[slug]`, `/api/v1/profiles/bulk`, `/api/v1/profiles`
+- **API Routes (24)**: `/api/auth/[...nextauth]`, `/api/banks`, `/api/bcv`, `/api/debug-users`, `/api/debug`, `/api/favicon`, `/api/landing`, `/api/links`, `/api/payments`, `/api/super-admin/api-keys`, `/api/super-admin/discounts`, `/api/super-admin/landings`, `/api/super-admin/payment-methods`, `/api/super-admin/payments`, `/api/super-admin/plans`, `/api/super-admin/summary`, `/api/super-admin/tickets`, `/api/super-admin/users`, `/api/tickets/redeem`, `/api/upload`, `/api/v1/health`, `/api/v1/profiles/[slug]`, `/api/v1/profiles/bulk`, `/api/v1/profiles`
 - **Tablas Turso DB (11)**: `plans`, `users`, `landing_pages`, `links`, `system_settings`, `banks`, `payment_methods`, `payments`, `tickets`, `api_keys`, `api_logs`
-- **Librerías compartidas (`src/lib/`)**: `src/lib/auth.ts`, `src/lib/cache.ts`, `src/lib/design-catalog.ts`, `src/lib/external-api-prompt.ts`, `src/lib/external-api.ts`
-- **Componentes (`src/components/`)**: `src/components/AdultWarningModal.tsx`, `src/components/IconCatalog.tsx`, `src/components/LandingBlocksRenderer.tsx`, `src/components/PhonePreview.tsx`, `src/components/SocialIcons.tsx`, `src/components/super-admin/SuperAdminShell.tsx`
-- _Actualizado automáticamente por `npm run ai:snapshot` el 2026-11-22_
+- **Librerías compartidas (`src/lib/`)**: `src/lib/auth.ts`, `src/lib/cache.ts`, `src/lib/design-catalog.ts`, `src/lib/external-api-prompt.ts`, `src/lib/external-api.ts`, `src/lib/favicon.ts`, `src/lib/social-catalog.ts`
+- **Componentes (`src/components/`)**: `src/components/AdultWarningModal.tsx`, `src/components/IconCatalog.tsx`, `src/components/LandingBlocksRenderer.tsx`, `src/components/PhonePreview.tsx`, `src/components/SocialIcons.tsx`, `src/components/WebsiteFavicon.tsx`, `src/components/super-admin/SuperAdminShell.tsx`
+- _Actualizado automáticamente por `npm run ai:snapshot` el 2026-11-29_
 <!-- AUTO:ROUTES:END -->
 
 ---

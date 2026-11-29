@@ -7,6 +7,14 @@ import Link from "next/link";
 import { PhonePreview } from "@/components/PhonePreview";
 import { ThemeConfig, LinkItem, LinkBlockType, PlanFeatures } from "@/db/schema";
 import { IconSelectorModal, RenderIcon, MASTER_ICONS } from "@/components/IconCatalog";
+import { SocialIcon } from "@/components/SocialIcons";
+import {
+  SOCIAL_NETWORKS_CATALOG,
+  getSocialFieldValue,
+  resolveActiveSocialLinks,
+  resolveSocialHref,
+  sanitizeSocialLinksForSave,
+} from "@/lib/social-catalog";
 import {
   FREE_GRADIENTS,
   PRO_GRADIENTS,
@@ -50,7 +58,9 @@ import {
   AlignLeft,
   ShieldAlert,
   Pencil,
-  X
+  X,
+  Search,
+  Share2
 } from "lucide-react";
 
 export default function AdminDashboardPage() {
@@ -91,13 +101,14 @@ export default function AdminDashboardPage() {
   // Multiple Landings state
   const [landings, setLandings] = useState<any[]>([]);
   const [creatingLanding, setCreatingLanding] = useState(false);
+  const [socialSearch, setSocialSearch] = useState("");
 
   // Links, Titles & Text Blocks form state
   const [newBlockType, setNewBlockType] = useState<LinkBlockType>("link");
   const [newLinkTitle, setNewLinkTitle] = useState("");
   const [newLinkUrl, setNewLinkUrl] = useState("");
   const [newLinkContent, setNewLinkContent] = useState("");
-  const [newLinkIcon, setNewLinkIcon] = useState("globe");
+  const [newLinkIcon, setNewLinkIcon] = useState("favicon");
   const [newLinkIsAdult, setNewLinkIsAdult] = useState(false);
 
   // Drag-and-Drop Reorder & Inline Edit State
@@ -229,7 +240,10 @@ export default function AdminDashboardPage() {
           setBackgroundType(data.landing.background_type || "gradient");
           setBackgroundUrl(data.landing.background_url || "from-slate-900 via-indigo-950 to-purple-950");
           if (data.landing.theme_config_json) {
-            setThemeConfig(data.landing.theme_config_json);
+            setThemeConfig({
+              ...data.landing.theme_config_json,
+              social_links: data.landing.theme_config_json.social_links || {},
+            });
           }
         }
 
@@ -267,9 +281,27 @@ export default function AdminDashboardPage() {
     setTimeout(() => setToastMessage(null), 4000);
   };
 
+  const handleSocialLinkChange = (key: string, value: string) => {
+    setThemeConfig((prev) => {
+      const nextSocialLinks = { ...(prev.social_links || {}) };
+      if (key === "x" && "twitter" in nextSocialLinks) {
+        delete nextSocialLinks.twitter;
+      }
+      nextSocialLinks[key] = value;
+      return {
+        ...prev,
+        social_links: nextSocialLinks,
+      };
+    });
+  };
+
   // Save Landing Page configuration to DB
   const handleSaveLanding = async () => {
     setSaving(true);
+    const cleanedThemeConfig: ThemeConfig = {
+      ...themeConfig,
+      social_links: sanitizeSocialLinksForSave(themeConfig.social_links),
+    };
     try {
       const res = await fetch("/api/landing", {
         method: "PUT",
@@ -282,7 +314,7 @@ export default function AdminDashboardPage() {
           avatar_url: avatarUrl,
           background_type: backgroundType,
           background_url: backgroundUrl,
-          theme_config_json: themeConfig
+          theme_config_json: cleanedThemeConfig
         })
       });
 
@@ -290,6 +322,23 @@ export default function AdminDashboardPage() {
       if (!res.ok) {
         showToast(`❌ ${data.error || "Error al guardar cambios"}`);
       } else {
+        setThemeConfig(cleanedThemeConfig);
+        setLandings((prev) =>
+          prev.map((l) =>
+            l.id === landingId
+              ? {
+                  ...l,
+                  slug: slug.toLowerCase().trim(),
+                  title,
+                  bio,
+                  avatar_url: avatarUrl,
+                  background_type: backgroundType,
+                  background_url: backgroundUrl,
+                  theme_config_json: cleanedThemeConfig,
+                }
+              : l
+          )
+        );
         showToast("✅ Cambios guardados correctamente");
       }
     } catch (err: any) {
@@ -358,8 +407,12 @@ export default function AdminDashboardPage() {
       setBackgroundType(selected.background_type || "gradient");
       setBackgroundUrl(selected.background_url || "from-slate-900 via-indigo-950 to-purple-950");
       if (selected.theme_config_json) {
-        setThemeConfig(selected.theme_config_json);
+        setThemeConfig({
+          ...selected.theme_config_json,
+          social_links: selected.theme_config_json.social_links || {},
+        });
       }
+      setSocialSearch("");
     }
   };
 
@@ -456,7 +509,7 @@ export default function AdminDashboardPage() {
         setNewLinkTitle("");
         setNewLinkUrl("");
         setNewLinkContent("");
-        setNewLinkIcon("globe");
+        setNewLinkIcon("favicon");
         setNewLinkIsAdult(false);
         const typeLabel = newBlockType === "title" ? "Título" : newBlockType === "text" ? "Texto" : "Enlace";
         showToast(`✅ ${typeLabel} añadido exitosamente`);
@@ -1019,9 +1072,19 @@ export default function AdminDashboardPage() {
           {/* TAB 1: PERFIL */}
           {activeTab === "profile" && (
             <div className="glass-panel p-6 rounded-3xl space-y-5 border border-slate-800">
-              <h3 className="text-lg font-bold text-white border-b border-slate-800 pb-3">
-                Información de Perfil
-              </h3>
+              <div className="flex items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                <h3 className="text-lg font-bold text-white">
+                  Información de Perfil
+                </h3>
+                <button
+                  type="button"
+                  onClick={handleSaveLanding}
+                  disabled={saving}
+                  className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white font-bold text-xs transition-all shadow-md shadow-indigo-600/20"
+                >
+                  {saving ? "Guardando..." : "Guardar"}
+                </button>
+              </div>
 
               {/* Avatar Uploader */}
               <div>
@@ -1094,6 +1157,144 @@ export default function AdminDashboardPage() {
                   className="w-full bg-slate-900 border border-slate-800 rounded-xl py-2.5 px-3 text-xs text-white focus:outline-none focus:border-indigo-500"
                 />
               </div>
+
+              {/* Redes Sociales Personales */}
+              {(() => {
+                const activeSocials = resolveActiveSocialLinks(themeConfig.social_links);
+                const query = socialSearch.trim().toLowerCase();
+                const filteredNetworks = SOCIAL_NETWORKS_CATALOG.filter(
+                  (net) =>
+                    !query ||
+                    net.label.toLowerCase().includes(query) ||
+                    net.key.toLowerCase().includes(query)
+                );
+
+                return (
+                  <div className="pt-4 border-t border-slate-800 space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div>
+                        <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                          <Share2 className="w-4 h-4 text-indigo-400" />
+                          <span>Redes Sociales Personales</span>
+                        </h4>
+                        <p className="text-[11px] text-slate-400 mt-0.5">
+                          Llena solo las redes que deseas mostrar. Si un campo está vacío, su ícono no se mostrará en tu página.
+                        </p>
+                      </div>
+                      <span
+                        className={`text-[11px] font-bold px-2.5 py-1 rounded-full border self-start sm:self-auto shrink-0 ${
+                          activeSocials.length > 0
+                            ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+                            : "bg-slate-900 text-slate-400 border-slate-800"
+                        }`}
+                      >
+                        {activeSocials.length > 0
+                          ? `${activeSocials.length} ${activeSocials.length === 1 ? "red activa" : "redes activas"}`
+                          : "Sin redes activas"}
+                      </span>
+                    </div>
+
+                    {/* Quick Search Filter */}
+                    <div className="relative">
+                      <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <input
+                        type="text"
+                        value={socialSearch}
+                        onChange={(e) => setSocialSearch(e.target.value)}
+                        placeholder="Buscar red social (TikTok, Instagram, WhatsApp, GitLab...)"
+                        className="w-full bg-slate-900/80 border border-slate-800 rounded-xl py-2 pl-9 pr-8 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-indigo-500"
+                      />
+                      {socialSearch && (
+                        <button
+                          type="button"
+                          onClick={() => setSocialSearch("")}
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+                          title="Limpiar filtro"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+
+                    {filteredNetworks.length === 0 ? (
+                      <div className="p-4 rounded-2xl bg-slate-900/50 border border-slate-800 text-center text-xs text-slate-400">
+                        No se encontraron redes que coincidan con &quot;{socialSearch}&quot;.
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {filteredNetworks.map((net) => {
+                          const rawValue = getSocialFieldValue(themeConfig.social_links, net.key);
+                          const isFilled = rawValue.trim().length > 0;
+                          const resolvedHref = isFilled ? resolveSocialHref(net.key, rawValue) : "";
+
+                          return (
+                            <div
+                              key={net.key}
+                              className={`rounded-2xl border p-3 transition-all ${
+                                isFilled && resolvedHref
+                                  ? "bg-slate-900/90 border-indigo-500/40 shadow-sm"
+                                  : "bg-slate-950/60 border-slate-800/80 hover:border-slate-700"
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-2 mb-1.5">
+                                <label
+                                  htmlFor={`social-input-${net.key}`}
+                                  className="flex items-center gap-2 text-xs font-semibold text-slate-200 cursor-pointer"
+                                >
+                                  <span
+                                    className="w-6 h-6 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0"
+                                    style={{ color: net.color }}
+                                  >
+                                    <SocialIcon
+                                      platform={net.iconId}
+                                      url={net.key === "website" ? resolvedHref || rawValue : undefined}
+                                      className="w-3.5 h-3.5"
+                                    />
+                                  </span>
+                                  <span>{net.label}</span>
+                                </label>
+
+                                <div className="flex items-center gap-1">
+                                  {resolvedHref && (
+                                    <a
+                                      href={resolvedHref}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      title={`Abrir enlace: ${resolvedHref}`}
+                                      className="p-1 rounded-md text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10 transition-colors"
+                                    >
+                                      <ExternalLink className="w-3 h-3" />
+                                    </a>
+                                  )}
+                                  {isFilled && (
+                                    <button
+                                      type="button"
+                                      onClick={() => handleSocialLinkChange(net.key, "")}
+                                      title={`Vaciar ${net.label}`}
+                                      className="p-1 rounded-md text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                                    >
+                                      <X className="w-3 h-3" />
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+
+                              <input
+                                id={`social-input-${net.key}`}
+                                type="text"
+                                value={rawValue}
+                                onChange={(e) => handleSocialLinkChange(net.key, e.target.value)}
+                                placeholder={net.placeholder}
+                                className="w-full bg-slate-950 border border-slate-800 rounded-xl py-2 px-3 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500"
+                              />
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
 
               <button
                 onClick={handleSaveLanding}
@@ -1208,7 +1409,7 @@ export default function AdminDashboardPage() {
                         >
                           <div className="flex items-center gap-2.5">
                             <div className="w-7 h-7 rounded-lg bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 group-hover:scale-105 transition-transform">
-                              <RenderIcon iconId={newLinkIcon} className="w-4 h-4" />
+                              <RenderIcon iconId={newLinkIcon} url={newLinkUrl} className="w-4 h-4" />
                             </div>
                             <span className="font-semibold text-white">
                               {MASTER_ICONS.find(i => i.id.toLowerCase() === newLinkIcon.toLowerCase())?.name || "Sitio Web"}
@@ -1459,7 +1660,7 @@ export default function AdminDashboardPage() {
                                 className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-indigo-500 flex items-center justify-center text-indigo-400 shrink-0 transition-all group relative"
                                 title="Hacer clic para cambiar ícono"
                               >
-                                <RenderIcon iconId={link.icon || "globe"} className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                                <RenderIcon iconId={link.icon || "globe"} url={link.url} className="w-5 h-5 group-hover:scale-110 transition-transform" />
                                 <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-indigo-600 text-[9px] text-white flex items-center justify-center font-bold shadow">
                                   ✎
                                 </span>
@@ -2734,6 +2935,7 @@ export default function AdminDashboardPage() {
         onSelectIcon={handleSelectIconModal}
         userPlan={userData?.plan_id || "GRATIS"}
         onRequireUpgrade={handleRequireUpgrade}
+        previewUrl={editingLinkId ? (links.find(l => l.id === editingLinkId)?.url || "") : newLinkUrl}
       />
 
       {/* Delete Profile Confirmation Modal */}

@@ -38,6 +38,35 @@ export interface Plan {
   updated_at: string;
 }
 
+export interface SocialLinksConfig {
+  tiktok?: string;
+  instagram?: string;
+  whatsapp?: string;
+  facebook?: string;
+  telegram?: string;
+  github?: string;
+  gitlab?: string;
+  youtube?: string;
+  x?: string;
+  twitter?: string;
+  linkedin?: string;
+  threads?: string;
+  discord?: string;
+  twitch?: string;
+  kick?: string;
+  bluesky?: string;
+  spotify?: string;
+  pinterest?: string;
+  reddit?: string;
+  snapchat?: string;
+  medium?: string;
+  patreon?: string;
+  onlyfans?: string;
+  email?: string;
+  website?: string;
+  [key: string]: string | undefined;
+}
+
 export interface ThemeConfig {
   button_style: 'rounded' | 'square' | 'pill' | 'outline' | 'glass' | 'glow' | 'shadow' | 'gradient_border' | 'cyber_neon' | 'minimal_flat' | string;
   button_bg: string;
@@ -51,16 +80,7 @@ export interface ThemeConfig {
   image_filter?: 'none' | 'blur' | 'grayscale' | 'sepia' | 'brightness-dark' | 'contrast-high' | 'hue-rotate' | 'invert' | 'darken' | 'contrast' | 'hue' | 'vignette' | string;
   card_glass: boolean;
   remove_watermark: boolean;
-  social_links?: {
-    instagram?: string;
-    tiktok?: string;
-    whatsapp?: string;
-    youtube?: string;
-    facebook?: string;
-    x?: string;
-    linkedin?: string;
-    email?: string;
-  };
+  social_links?: SocialLinksConfig;
 }
 
 export interface LandingPage {
