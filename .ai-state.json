@@ -9,10 +9,11 @@
   },
   "last_intervention": {
     "date": "2026-11-29",
-    "title": "Texto Adaptativo en 2 Líneas para Botones de Enlace",
-    "summary": "Adaptar textos largos de botones hasta 2 líneas con autoajuste de tamaño de fuente sin cambiar el alto uniforme de los botones",
+    "title": "Responsive Móvil en Tus Enlaces Configurados del Dashboard",
+    "summary": "Ajustar la sección Tus Enlaces Configurados y la navegación del dashboard para evitar textos cortados o montados en teléfonos",
     "files": [
-      "src/components/LandingBlocksRenderer.tsx"
+      "src/app/dashboard/page.tsx",
+      "src/components/PhonePreview.tsx"
     ],
     "db": "Sin cambios en esquema DB ni endpoints API",
     "validation": "npx tsc --noEmit -> exit 0; npm run build -> exit 0 (22/22 routes)"
@@ -201,7 +202,7 @@
       "api_keys",
       "api_logs"
     ],
-    "scanned_at": "2026-11-29T01:18:44.693Z"
+    "scanned_at": "2026-11-29T13:18:36.981Z"
   },
-  "updated_at": "2026-11-29T01:18:47.221Z"
+  "updated_at": "2026-11-29T13:18:42.378Z"
 }

@@ -38,6 +38,15 @@
 ## 4. Bitácora Cronológica de Intervenciones
 <!-- NUEVAS ENTRADAS VITACORA AQUÍ -->
 
+### [2026-11-29] — Responsive Móvil en Tus Enlaces Configurados del Dashboard
+- **Solicitud**: Ajustar la sección Tus Enlaces Configurados y la navegación del dashboard para evitar textos cortados o montados en teléfonos
+- **Archivos modificados/creados**:
+  - `src/app/dashboard/page.tsx`
+  - `src/components/PhonePreview.tsx`
+- **DB / API**: Sin cambios en esquema DB ni endpoints API
+- **Validación**: npx tsc --noEmit -> exit 0; npm run build -> exit 0 (22/22 routes)
+
+
 ### [2026-11-29] — Texto Adaptativo en 2 Líneas para Botones de Enlace
 - **Solicitud**: Adaptar textos largos de botones hasta 2 líneas con autoajuste de tamaño de fuente sin cambiar el alto uniforme de los botones
 - **Archivos modificados/creados**:

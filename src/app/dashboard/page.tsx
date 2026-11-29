@@ -854,9 +854,9 @@ export default function AdminDashboardPage() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
       {/* Top Navbar */}
-      <header className="glass-panel border-b border-slate-800/80 px-6 py-4 sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+      <header className="glass-panel border-b border-slate-800/80 px-4 sm:px-6 py-4 sticky top-0 z-40">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-3">
             <Link href="/" className="font-extrabold text-lg text-white flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
                 <Sparkles className="w-4 h-4 text-white" />
@@ -869,13 +869,13 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Quick public URL actions */}
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-slate-300">
-              <Globe className="w-3.5 h-3.5 text-indigo-400" />
-              <span className="font-mono truncate max-w-[150px] sm:max-w-xs">{`/${slug}`}</span>
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-3 w-full sm:w-auto">
+            <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-slate-300 max-w-full min-w-0">
+              <Globe className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+              <span className="font-mono truncate max-w-[140px] sm:max-w-xs">{`/${slug}`}</span>
               <button
                 onClick={copyPublicUrl}
-                className="ml-2 hover:text-white text-slate-400 transition-colors"
+                className="ml-2 hover:text-white text-slate-400 transition-colors shrink-0"
                 title="Copiar Enlace Público"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -914,9 +914,9 @@ export default function AdminDashboardPage() {
       </header>
 
       {/* --- BANNER DESTACADO DE CUENTA REGRESIVA DE SUSCRIPCIÓN (DEBAJO DE LA CABECERA) --- */}
-      <div className="bg-slate-900 border-b border-slate-800 px-6 py-3.5">
+      <div className="bg-slate-900 border-b border-slate-800 px-4 sm:px-6 py-3.5">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3 w-full md:w-auto">
+          <div className="flex items-center gap-3 w-full md:w-auto min-w-0">
             <div className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${
               isPaidActive
                 ? daysRemaining > 10 ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40" : "bg-amber-500/20 text-amber-400 border border-amber-500/40"
@@ -925,16 +925,16 @@ export default function AdminDashboardPage() {
               <Crown className="w-5 h-5" />
             </div>
 
-            <div>
+            <div className="min-w-0">
               {isPaidActive ? (
                 <div>
-                  <h4 className="text-xs font-black text-white flex items-center gap-2">
-                    Suscripción PAGO PRO Activa
+                  <h4 className="text-xs font-black text-white flex flex-wrap items-center gap-2">
+                    <span>Suscripción PAGO PRO Activa</span>
                     <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">
                       {isPaidUnlimited ? "Sin Vencimiento (Ilimitado)" : `${daysRemaining} días y ${hoursRemaining} horas restantes`}
                     </span>
                   </h4>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-slate-400 mt-0.5">
                     {isPaidUnlimited
                       ? "Membresía concedida de por vida."
                       : `Vence el ${expiresAtMs ? new Date(expiresAtMs).toLocaleDateString() : ''} a las ${expiresAtMs ? new Date(expiresAtMs).toLocaleTimeString() : ''}`}
@@ -954,7 +954,7 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Progress Bar & Renewal Action */}
-          <div className="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 w-full md:w-auto justify-between md:justify-end">
             {isPaidActive && (
               <div className="w-48 hidden sm:block">
                 <div className="flex justify-between text-[10px] font-bold text-slate-400 mb-1">
@@ -974,7 +974,7 @@ export default function AdminDashboardPage() {
 
             <button
               onClick={() => setActiveTab("plan")}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-500 hover:from-amber-400 hover:to-emerald-400 text-slate-950 font-black text-xs transition-all shadow-md shadow-amber-500/20 whitespace-nowrap"
+              className="w-full sm:w-auto px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-500 hover:from-amber-400 hover:to-emerald-400 text-slate-950 font-black text-xs transition-all shadow-md shadow-amber-500/20 whitespace-nowrap"
             >
               {isPaidActive ? "⚡ Renovar / Ampliar Plan" : "🚀 Activar Plan PRO"}
             </button>
@@ -990,19 +990,19 @@ export default function AdminDashboardPage() {
       )}
 
       {/* Main Split Screen Area */}
-      <div className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
         
         {/* Left Panel: Configuration Tabs (7 cols) */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className="min-w-0 lg:col-span-7 space-y-6">
 
           {/* Profile Switcher */}
-          <div className="flex flex-col sm:flex-row items-center gap-4 justify-between bg-slate-900/50 border border-slate-800 p-4 rounded-2xl">
-            <div className="flex items-center gap-3 w-full sm:w-auto flex-wrap">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 justify-between bg-slate-900/50 border border-slate-800 p-4 rounded-2xl">
+            <div className="flex items-center gap-3 w-full sm:w-auto flex-wrap min-w-0">
               <span className="text-xs font-semibold text-slate-400 whitespace-nowrap">Perfil Activo:</span>
               <select
                 value={landingId}
                 onChange={(e) => handleSwitchLanding(e.target.value)}
-                className="bg-slate-950 border border-slate-700 text-white text-sm rounded-xl px-3 py-2 w-full sm:w-auto outline-none"
+                className="bg-slate-950 border border-slate-700 text-white text-sm rounded-xl px-3 py-2 w-full sm:w-auto min-w-0 max-w-full outline-none"
               >
                 {landings.map((l, idx) => (
                   <option key={l.id} value={l.id}>
@@ -1034,38 +1034,38 @@ export default function AdminDashboardPage() {
           </div>
           
           {/* Tab Navigation Controls */}
-          <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-slate-900 border border-slate-800">
+          <div className="grid grid-cols-2 sm:flex sm:items-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-slate-900 border border-slate-800">
             <button
               onClick={() => setActiveTab("profile")}
-              className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold transition-all ${
+              className={`sm:flex-1 flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 rounded-xl text-xs font-bold transition-all text-center ${
                 activeTab === "profile" ? "bg-indigo-600 text-white shadow-md" : "text-slate-400 hover:text-white"
               }`}
             >
-              <User className="w-4 h-4" /> Perfil
+              <User className="w-4 h-4 shrink-0" /> <span>Perfil</span>
             </button>
             <button
               onClick={() => setActiveTab("links")}
-              className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold transition-all ${
+              className={`sm:flex-1 flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 rounded-xl text-xs font-bold transition-all text-center ${
                 activeTab === "links" ? "bg-indigo-600 text-white shadow-md" : "text-slate-400 hover:text-white"
               }`}
             >
-              <LinkIcon className="w-4 h-4" /> Enlaces ({links.length})
+              <LinkIcon className="w-4 h-4 shrink-0" /> <span>Enlaces ({links.length})</span>
             </button>
             <button
               onClick={() => setActiveTab("design")}
-              className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold transition-all ${
+              className={`sm:flex-1 flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 rounded-xl text-xs font-bold transition-all text-center ${
                 activeTab === "design" ? "bg-indigo-600 text-white shadow-md" : "text-slate-400 hover:text-white"
               }`}
             >
-              <Palette className="w-4 h-4" /> Diseño & Video
+              <Palette className="w-4 h-4 shrink-0" /> <span>Diseño & Video</span>
             </button>
             <button
               onClick={() => setActiveTab("plan")}
-              className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold transition-all ${
+              className={`sm:flex-1 flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 rounded-xl text-xs font-bold transition-all text-center ${
                 activeTab === "plan" ? "bg-amber-500 text-slate-950 shadow-md" : "text-slate-400 hover:text-white"
               }`}
             >
-              <Crown className="w-4 h-4" /> Plan & Pagos
+              <Crown className="w-4 h-4 shrink-0" /> <span>Plan & Pagos</span>
             </button>
           </div>
 
@@ -1310,7 +1310,7 @@ export default function AdminDashboardPage() {
           {activeTab === "links" && (
             <div className="space-y-6">
               {/* Add Content Block Form (Enlace / Título / Texto) */}
-              <div className="glass-panel p-6 rounded-3xl space-y-4 border border-slate-800">
+              <div className="glass-panel p-4 sm:p-6 rounded-3xl space-y-4 border border-slate-800">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <h3 className="text-lg font-bold text-white">
                     {newBlockType === "link"
@@ -1325,41 +1325,41 @@ export default function AdminDashboardPage() {
                 </div>
 
                 {/* Block Type Selector Tabs */}
-                <div className="grid grid-cols-3 gap-2 p-1 rounded-2xl bg-slate-900 border border-slate-800">
+                <div className="grid grid-cols-3 gap-1.5 sm:gap-2 p-1 rounded-2xl bg-slate-900 border border-slate-800">
                   <button
                     type="button"
                     onClick={() => setNewBlockType("link")}
-                    className={`py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+                    className={`py-2 px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 text-center leading-tight transition-all ${
                       newBlockType === "link"
                         ? "bg-indigo-600 text-white shadow"
                         : "text-slate-400 hover:text-white"
                     }`}
                   >
-                    <LinkIcon className="w-3.5 h-3.5" />
+                    <LinkIcon className="w-3.5 h-3.5 shrink-0" />
                     <span>Enlace</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setNewBlockType("title")}
-                    className={`py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+                    className={`py-2 px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 text-center leading-tight transition-all ${
                       newBlockType === "title"
                         ? "bg-cyan-600 text-white shadow"
                         : "text-slate-400 hover:text-white"
                     }`}
                   >
-                    <Heading className="w-3.5 h-3.5" />
+                    <Heading className="w-3.5 h-3.5 shrink-0" />
                     <span>Añadir Título</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setNewBlockType("text")}
-                    className={`py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+                    className={`py-2 px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 text-center leading-tight transition-all ${
                       newBlockType === "text"
                         ? "bg-emerald-600 text-white shadow"
                         : "text-slate-400 hover:text-white"
                     }`}
                   >
-                    <AlignLeft className="w-3.5 h-3.5" />
+                    <AlignLeft className="w-3.5 h-3.5 shrink-0" />
                     <span>Añadir Texto</span>
                   </button>
                 </div>
@@ -1405,22 +1405,22 @@ export default function AdminDashboardPage() {
                             setEditingLinkId(null);
                             setIsIconModalOpen(true);
                           }}
-                          className="w-full flex items-center justify-between bg-slate-900 border border-slate-800 rounded-xl py-2.5 px-3 text-xs text-slate-200 hover:border-indigo-500 transition-all group"
+                          className="w-full flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl py-2.5 px-3 text-xs text-slate-200 hover:border-indigo-500 transition-all group text-left"
                         >
-                          <div className="flex items-center gap-2.5">
-                            <div className="w-7 h-7 rounded-lg bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 group-hover:scale-105 transition-transform">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="w-7 h-7 rounded-lg bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0 group-hover:scale-105 transition-transform">
                               <RenderIcon iconId={newLinkIcon} url={newLinkUrl} className="w-4 h-4" />
                             </div>
-                            <span className="font-semibold text-white">
+                            <span className="font-semibold text-white break-words">
                               {MASTER_ICONS.find(i => i.id.toLowerCase() === newLinkIcon.toLowerCase())?.name || "Sitio Web"}
                             </span>
                             {MASTER_ICONS.find(i => i.id.toLowerCase() === newLinkIcon.toLowerCase())?.isPro && (
-                              <span className="px-1.5 py-0.5 rounded bg-amber-500 text-[9px] font-extrabold text-slate-950">
+                              <span className="px-1.5 py-0.5 rounded bg-amber-500 text-[9px] font-extrabold text-slate-950 shrink-0">
                                 PRO
                               </span>
                             )}
                           </div>
-                          <span className="text-xs text-indigo-400 font-bold group-hover:underline">
+                          <span className="text-xs text-indigo-400 font-bold group-hover:underline shrink-0">
                             Cambiar Ícono (+60 Disponibles) →
                           </span>
                         </button>
@@ -1507,12 +1507,13 @@ export default function AdminDashboardPage() {
 
               {/* Links, Titles & Texts List (Draggable) */}
               <div className="space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-1">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 px-1">
                   <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
                     Tus Enlaces Configurados ({links.length})
                   </h4>
-                  <span className="text-[11px] text-indigo-300 flex items-center gap-1">
-                    <GripVertical className="w-3.5 h-3.5" /> Arrastra para reorganizar el orden
+                  <span className="text-[11px] text-indigo-300 flex items-center gap-1.5">
+                    <GripVertical className="w-3.5 h-3.5 shrink-0" />
+                    <span>Arrastra o usa ↑ ↓ para reorganizar el orden</span>
                   </span>
                 </div>
 
@@ -1526,6 +1527,8 @@ export default function AdminDashboardPage() {
                     const isDraggingThis = draggedLinkId === link.id;
                     const isDragOverThis = dragOverLinkId === link.id && draggedLinkId !== link.id;
                     const isEditingThis = editingBlock?.id === link.id;
+                    const isActive = Boolean(link.is_active);
+                    const isAdult = Boolean(link.is_adult);
 
                     return (
                       <div
@@ -1535,7 +1538,7 @@ export default function AdminDashboardPage() {
                         onDragOver={(e) => handleDragOver(e, link.id)}
                         onDrop={(e) => handleDrop(e, link.id)}
                         onDragEnd={handleDragEnd}
-                        className={`glass-panel p-4 rounded-2xl border transition-all ${
+                        className={`glass-panel p-3.5 sm:p-4 rounded-2xl border transition-all ${
                           isDragOverThis
                             ? "border-indigo-400 ring-2 ring-indigo-500/40 bg-indigo-500/10 scale-[1.01]"
                             : isDraggingThis
@@ -1545,18 +1548,19 @@ export default function AdminDashboardPage() {
                             : bType === "text"
                             ? "border-emerald-500/30 bg-emerald-950/10"
                             : "border-slate-800"
-                        }`}
+                        } ${!isActive && !isEditingThis ? "opacity-80" : ""}`}
                       >
                         {isEditingThis && editingBlock ? (
                           <form onSubmit={handleSaveEditBlock} className="space-y-3">
-                            <div className="flex items-center justify-between">
+                            <div className="flex items-center justify-between gap-2">
                               <span className="text-xs font-bold text-indigo-300">
                                 Editando {bType === "title" ? "Título" : bType === "text" ? "Texto" : "Enlace"}
                               </span>
                               <button
                                 type="button"
                                 onClick={() => setEditingBlock(null)}
-                                className="p-1 rounded-lg bg-slate-800 text-slate-400 hover:text-white"
+                                className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white shrink-0"
+                                aria-label="Cerrar edición"
                               >
                                 <X className="w-3.5 h-3.5" />
                               </button>
@@ -1589,19 +1593,19 @@ export default function AdminDashboardPage() {
                                   onChange={(e) => setEditingBlock({ ...editingBlock, url: e.target.value })}
                                   className="w-full bg-slate-950 border border-slate-700 rounded-xl py-2 px-3 text-xs text-white font-mono"
                                 />
-                                <label className="flex items-center gap-2 text-xs text-rose-300 cursor-pointer">
+                                <label className="flex items-start sm:items-center gap-2 text-xs text-rose-300 cursor-pointer">
                                   <input
                                     type="checkbox"
                                     checked={editingBlock.is_adult}
                                     onChange={(e) => setEditingBlock({ ...editingBlock, is_adult: e.target.checked })}
-                                    className="rounded border-slate-700"
+                                    className="rounded border-slate-700 mt-0.5 sm:mt-0 shrink-0"
                                   />
-                                  <span>🔞 Contenido solo apto para mayores de 18 años (+18)</span>
+                                  <span className="leading-snug">🔞 Contenido solo apto para mayores de 18 años (+18)</span>
                                 </label>
                               </>
                             )}
 
-                            <div className="flex items-center gap-2 justify-end">
+                            <div className="flex flex-wrap items-center gap-2 justify-end">
                               <button
                                 type="button"
                                 onClick={() => setEditingBlock(null)}
@@ -1618,149 +1622,180 @@ export default function AdminDashboardPage() {
                             </div>
                           </form>
                         ) : (
-                          <div className="flex items-center justify-between gap-3">
-                            {/* Drag Handle + Quick Up/Down */}
-                            <div className="flex items-center gap-1.5 shrink-0">
-                              <div
-                                className="p-1.5 rounded-lg text-slate-500 hover:text-indigo-400 hover:bg-slate-800/70 cursor-grab active:cursor-grabbing transition-colors"
-                                title="Seleccionar y arrastrar para reordenar"
-                              >
-                                <GripVertical className="w-4 h-4" />
-                              </div>
-                              <div className="flex flex-col gap-0.5">
+                          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                            {/* Top on mobile (Icon + Full readable Info), unboxed on sm+ via sm:contents */}
+                            <div className="flex items-start gap-3 min-w-0 sm:contents">
+                              {/* Icon / Block Badge */}
+                              {bType === "link" ? (
                                 <button
                                   type="button"
-                                  onClick={() => handleMoveLinkStep(index, -1)}
-                                  disabled={index === 0}
-                                  className="p-0.5 rounded text-slate-500 hover:text-white disabled:opacity-20"
-                                  title="Subir"
+                                  onClick={() => {
+                                    setEditingLinkId(link.id);
+                                    setIsIconModalOpen(true);
+                                  }}
+                                  className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-indigo-500 flex items-center justify-center text-indigo-400 shrink-0 transition-all group relative sm:order-2"
+                                  title="Hacer clic para cambiar ícono"
+                                  aria-label="Cambiar ícono del enlace"
                                 >
-                                  <ArrowUp className="w-3 h-3" />
+                                  <RenderIcon iconId={link.icon || "globe"} url={link.url} className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                                  <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-indigo-600 text-[9px] text-white flex items-center justify-center font-bold shadow">
+                                    ✎
+                                  </span>
                                 </button>
-                                <button
-                                  type="button"
-                                  onClick={() => handleMoveLinkStep(index, 1)}
-                                  disabled={index === links.length - 1}
-                                  className="p-0.5 rounded text-slate-500 hover:text-white disabled:opacity-20"
-                                  title="Bajar"
-                                >
-                                  <ArrowDown className="w-3 h-3" />
-                                </button>
-                              </div>
-                            </div>
+                              ) : bType === "title" ? (
+                                <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-300 shrink-0 sm:order-2">
+                                  <Heading className="w-5 h-5" />
+                                </div>
+                              ) : (
+                                <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-300 shrink-0 sm:order-2">
+                                  <AlignLeft className="w-5 h-5" />
+                                </div>
+                              )}
 
-                            {/* Icon / Block Badge */}
-                            {bType === "link" ? (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setEditingLinkId(link.id);
-                                  setIsIconModalOpen(true);
-                                }}
-                                className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-indigo-500 flex items-center justify-center text-indigo-400 shrink-0 transition-all group relative"
-                                title="Hacer clic para cambiar ícono"
-                              >
-                                <RenderIcon iconId={link.icon || "globe"} url={link.url} className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                                <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-indigo-600 text-[9px] text-white flex items-center justify-center font-bold shadow">
-                                  ✎
-                                </span>
-                              </button>
-                            ) : bType === "title" ? (
-                              <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-300 shrink-0">
-                                <Heading className="w-5 h-5" />
-                              </div>
-                            ) : (
-                              <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-300 shrink-0">
-                                <AlignLeft className="w-5 h-5" />
-                              </div>
-                            )}
+                              {/* Info (full width on mobile, never truncated or overlapping) */}
+                              <div className="flex-1 min-w-0 sm:order-3">
+                                <div className="flex items-center flex-wrap gap-1.5">
+                                  <span className="text-[10px] font-mono font-bold text-slate-500">
+                                    #{index + 1}
+                                  </span>
+                                  <span
+                                    className={`px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider shrink-0 ${
+                                      bType === "title"
+                                        ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/30"
+                                        : bType === "text"
+                                        ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                                        : "bg-indigo-500/20 text-indigo-300 border border-indigo-500/30"
+                                    }`}
+                                  >
+                                    {bType === "title" ? "Título" : bType === "text" ? "Texto" : "Enlace"}
+                                  </span>
+                                  {bType === "link" && isAdult && (
+                                    <span className="px-1.5 py-0.5 rounded bg-rose-600/25 text-rose-300 border border-rose-500/40 text-[9px] font-black shrink-0">
+                                      🔞 +18
+                                    </span>
+                                  )}
+                                  {!isActive && (
+                                    <span className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700 text-[9px] font-bold uppercase tracking-wider shrink-0">
+                                      Oculto
+                                    </span>
+                                  )}
+                                </div>
 
-                            {/* Info */}
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-2 flex-wrap">
-                                <span
-                                  className={`px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider ${
-                                    bType === "title"
-                                      ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/30"
-                                      : bType === "text"
-                                      ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                                      : "bg-indigo-500/20 text-indigo-300 border border-indigo-500/30"
-                                  }`}
+                                <p
+                                  className={`mt-1 text-[13px] sm:text-xs font-bold leading-snug [overflow-wrap:anywhere] ${
+                                    bType === "text" ? "whitespace-pre-line" : ""
+                                  } ${isActive ? "text-white" : "text-slate-400"}`}
                                 >
-                                  {bType === "title" ? "Título" : bType === "text" ? "Texto" : "Enlace"}
-                                </span>
-                                <p className="text-xs font-bold text-white truncate">
                                   {bType === "text" ? (link.content || link.title) : link.title}
                                 </p>
-                                {bType === "link" && Boolean(link.is_adult) && (
-                                  <span className="px-1.5 py-0.5 rounded bg-rose-600/25 text-rose-300 border border-rose-500/40 text-[9px] font-black">
-                                    🔞 +18
-                                  </span>
+
+                                {bType === "link" ? (
+                                  <p className="text-[11px] text-slate-400 font-mono mt-0.5 break-all leading-relaxed">
+                                    {link.url}
+                                  </p>
+                                ) : bType === "text" ? (
+                                  <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
+                                    Bloque de texto informativo
+                                  </p>
+                                ) : (
+                                  <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
+                                    Encabezado separador
+                                  </p>
                                 )}
                               </div>
-                              {bType === "link" ? (
-                                <p className="text-[11px] text-slate-400 truncate font-mono mt-0.5">{link.url}</p>
-                              ) : bType === "text" ? (
-                                <p className="text-[11px] text-slate-400 truncate mt-0.5">Bloque de texto informativo</p>
-                              ) : (
-                                <p className="text-[11px] text-slate-400 truncate mt-0.5">Encabezado separador</p>
-                              )}
                             </div>
 
-                            {/* Actions (+18 quick toggle, Edit, Active Toggle, Delete) */}
-                            <div className="flex items-center gap-2 shrink-0">
-                              {bType === "link" && (
+                            {/* Bottom controls row on mobile (order left + actions right), unboxed on sm+ */}
+                            <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-800/80 sm:border-t-0 sm:pt-0 sm:contents">
+                              {/* Drag Handle + Quick Up/Down */}
+                              <div className="flex items-center gap-1.5 shrink-0 sm:order-1">
+                                <div
+                                  className="p-1.5 rounded-lg text-slate-500 hover:text-indigo-400 hover:bg-slate-800/70 cursor-grab active:cursor-grabbing transition-colors"
+                                  title="Seleccionar y arrastrar para reordenar"
+                                >
+                                  <GripVertical className="w-4 h-4" />
+                                </div>
+                                <div className="flex flex-row sm:flex-col gap-1 sm:gap-0.5">
+                                  <button
+                                    type="button"
+                                    onClick={() => handleMoveLinkStep(index, -1)}
+                                    disabled={index === 0}
+                                    className="p-1.5 sm:p-0.5 rounded-lg sm:rounded bg-slate-900 sm:bg-transparent border border-slate-800 sm:border-0 text-slate-400 sm:text-slate-500 hover:text-white disabled:opacity-25 transition-colors"
+                                    title="Subir"
+                                    aria-label="Subir posición"
+                                  >
+                                    <ArrowUp className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleMoveLinkStep(index, 1)}
+                                    disabled={index === links.length - 1}
+                                    className="p-1.5 sm:p-0.5 rounded-lg sm:rounded bg-slate-900 sm:bg-transparent border border-slate-800 sm:border-0 text-slate-400 sm:text-slate-500 hover:text-white disabled:opacity-25 transition-colors"
+                                    title="Bajar"
+                                    aria-label="Bajar posición"
+                                  >
+                                    <ArrowDown className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
+                                  </button>
+                                </div>
+                              </div>
+
+                              {/* Actions (+18 quick toggle, Edit, Active Toggle, Delete) */}
+                              <div className="flex items-center gap-2 shrink-0 sm:order-4">
+                                {bType === "link" && (
+                                  <button
+                                    type="button"
+                                    onClick={() => handleToggleAdult(link.id, !isAdult)}
+                                    className={`px-2 py-1.5 sm:py-1 rounded-lg text-[10px] font-black border transition-all ${
+                                      isAdult
+                                        ? "bg-rose-600 text-white border-rose-500 shadow shadow-rose-600/30"
+                                        : "bg-slate-900 text-slate-400 border-slate-700 hover:border-rose-500/50 hover:text-rose-300"
+                                    }`}
+                                    title="Activar/desactivar advertencia +18"
+                                  >
+                                    +18
+                                  </button>
+                                )}
+
                                 <button
                                   type="button"
-                                  onClick={() => handleToggleAdult(link.id, !Boolean(link.is_adult))}
-                                  className={`px-2 py-1 rounded-lg text-[10px] font-black border transition-all ${
-                                    Boolean(link.is_adult)
-                                      ? "bg-rose-600 text-white border-rose-500 shadow shadow-rose-600/30"
-                                      : "bg-slate-900 text-slate-400 border-slate-700 hover:border-rose-500/50 hover:text-rose-300"
-                                  }`}
-                                  title="Activar/desactivar advertencia +18"
+                                  onClick={() =>
+                                    setEditingBlock({
+                                      id: link.id,
+                                      block_type: bType,
+                                      title: link.title,
+                                      url: link.url || "",
+                                      content: link.content || link.title,
+                                      is_adult: isAdult
+                                    })
+                                  }
+                                  className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors"
+                                  title="Editar"
+                                  aria-label="Editar elemento"
                                 >
-                                  +18
+                                  <Pencil className="w-3.5 h-3.5" />
                                 </button>
-                              )}
 
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setEditingBlock({
-                                    id: link.id,
-                                    block_type: bType,
-                                    title: link.title,
-                                    url: link.url || "",
-                                    content: link.content || link.title,
-                                    is_adult: Boolean(link.is_adult)
-                                  })
-                                }
-                                className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors"
-                                title="Editar"
-                              >
-                                <Pencil className="w-3.5 h-3.5" />
-                              </button>
+                                {/* Active Toggle Switch */}
+                                <label className="relative inline-flex items-center cursor-pointer shrink-0" title="Mostrar u ocultar">
+                                  <input
+                                    type="checkbox"
+                                    checked={isActive}
+                                    onChange={(e) => handleToggleLink(link.id, e.target.checked)}
+                                    className="sr-only peer"
+                                  />
+                                  <div className="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600" />
+                                </label>
 
-                              {/* Active Toggle Switch */}
-                              <label className="relative inline-flex items-center cursor-pointer" title="Mostrar u ocultar">
-                                <input
-                                  type="checkbox"
-                                  checked={Boolean(link.is_active)}
-                                  onChange={(e) => handleToggleLink(link.id, e.target.checked)}
-                                  className="sr-only peer"
-                                />
-                                <div className="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600" />
-                              </label>
-
-                              <button
-                                type="button"
-                                onClick={() => handleDeleteLink(link.id)}
-                                className="p-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 transition-colors"
-                                title="Eliminar"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleDeleteLink(link.id)}
+                                  className="p-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 transition-colors"
+                                  title="Eliminar"
+                                  aria-label="Eliminar elemento"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </button>
+                              </div>
                             </div>
                           </div>
                         )}
@@ -2903,7 +2938,7 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Right Panel: Smartphone Live Simulator (5 cols) */}
-        <div className="lg:col-span-5 flex flex-col items-center justify-center sticky top-28">
+        <div className="min-w-0 lg:col-span-5 flex flex-col items-center justify-center lg:sticky lg:top-28">
           <div className="mb-3 text-center">
             <span className="text-xs font-bold text-slate-400 uppercase tracking-wider inline-flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-indigo-400" /> Simulator Móvil en Vivo

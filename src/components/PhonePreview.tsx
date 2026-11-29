@@ -117,7 +117,7 @@ export function PhonePreview({
 
   return (
     <div
-      className="w-[320px] h-[640px] rounded-[42px] border-[10px] border-slate-900 shadow-2xl bg-slate-950 overflow-hidden relative flex flex-col justify-between ring-1 ring-slate-800"
+      className="w-full max-w-[320px] h-[640px] rounded-[42px] border-[10px] border-slate-900 shadow-2xl bg-slate-950 overflow-hidden relative flex flex-col justify-between ring-1 ring-slate-800"
       style={{ fontFamily: fontFamilyCss }}
     >
       {/* Phone Notch */}
